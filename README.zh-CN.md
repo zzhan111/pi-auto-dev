@@ -35,7 +35,7 @@
 ## 安装
 
 ```bash
-pi install npm:pi-auto-dev
+pi install git:github.com/zzhan111/pi-auto-dev
 ```
 
 或者从克隆的仓库试用：`pi -e <克隆目录>/pi/autodev.ts`。然后 `/reload`。

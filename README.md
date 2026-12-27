@@ -35,7 +35,7 @@ Before the first round the base gets a tag `pre-auto-<name>-r<first>` to roll ba
 ## Install
 
 ```bash
-pi install npm:pi-auto-dev
+pi install git:github.com/zzhan111/pi-auto-dev
 ```
 
 Or try it from a clone: `pi -e <clone>/pi/autodev.ts`. Then `/reload`.
