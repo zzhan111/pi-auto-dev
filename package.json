@@ -1,0 +1,48 @@
+{
+  "name": "pi-auto-dev",
+  "version": "0.1.0",
+  "description": "Turn a pi discussion into a brief and hand it to an unattended Claude Code loop: one worktree, one PR and one tag per round, inside a budget of rounds, minutes and dollars. pi sums up when the run ends.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "extension",
+    "claude-code",
+    "autonomous",
+    "agent-loop",
+    "pull-request"
+  ],
+  "pi": {
+    "extensions": [
+      "./pi/autodev.ts"
+    ]
+  },
+  "files": [
+    "pi/autodev.ts",
+    "scripts",
+    "brief.example.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "npm run test:pi && npm run test:runner",
+    "test:pi": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/autodev.test.ts",
+    "test:runner": "python3 -I tests/test_autodev.py"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "os": [
+    "linux"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zzhan111/pi-auto-dev.git"
+  }
+}
