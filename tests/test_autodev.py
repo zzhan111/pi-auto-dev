@@ -2113,6 +2113,24 @@ class LivenessTest(unittest.TestCase):
         self.assertEqual(autodev.liveness(self.dir)["state"], "unverifiable")
 
 
+class RunOptionsTest(unittest.TestCase):
+    def test_rejects_malformed_arguments_before_run(self):
+        with patch.object(autodev, "run") as run:
+            for args in ("", "--visual brief.md", "brief.md --visul", "brief.md --run-dir",
+                         "brief.md --run-id --visual", "brief.md --run-dir --visual",
+                         "brief.md extra", "brief.md --run-dir a --run-dir b",
+                         "brief.md --visual --visual"):
+                with self.subTest(args=args), self.assertRaises(autodev.BriefError):
+                    autodev.main(["run", *args.split()])
+            run.assert_not_called()
+
+    def test_forwards_options_in_any_order_after_brief(self):
+        run_id = str(uuid.uuid4())
+        with patch.object(autodev, "run") as run:
+            autodev.main(["run", "brief.md", "--visual", "--run-id", run_id, "--run-dir", "out"])
+            run.assert_called_once_with("brief.md", "out", run_id=run_id, visual=True)
+
+
 class CommandTest(unittest.TestCase):
     def test_process_identity_parses_field22_after_parenthesized_name(self):
         stat = "123 (runner ) with spaces) S " + " ".join(str(n) for n in range(4, 53))
