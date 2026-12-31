@@ -1626,15 +1626,23 @@ def main(argv):
         brief.pop("text")
         print(utf8_text(json.dumps(brief, ensure_ascii=False, indent=2)))
         return 0
-    if len(argv) >= 2 and argv[0] == "run":
-        run_dir = argv[argv.index("--run-dir") + 1] if "--run-dir" in argv else None
-        run_id = None
-        if "--run-id" in argv:
-            i = argv.index("--run-id")
-            if argv.count("--run-id") != 1 or i + 1 == len(argv):
-                raise BriefError("--run-id requires one UUID")
-            run_id = argv[i + 1]
-        return run(argv[1], run_dir, run_id=run_id, visual="--visual" in argv[2:])
+    if argv and argv[0] == "run":
+        if len(argv) < 2 or argv[1].startswith("-"):
+            raise BriefError("run: expected a brief path before options")
+        opts, rest = {}, argv[2:]
+        while rest:
+            flag = rest.pop(0)
+            if flag == "--visual" and flag not in opts:
+                opts[flag] = True
+            elif flag in ("--run-dir", "--run-id"):
+                if flag in opts or not rest or not rest[0] or rest[0].startswith("-"):
+                    if flag == "--run-id":
+                        raise BriefError("--run-id requires one UUID")
+                    raise BriefError("--run-dir requires one directory")
+                opts[flag] = rest.pop(0)
+            else:
+                raise BriefError(f"run: unexpected {flag!r}")
+        return run(argv[1], opts.get("--run-dir"), run_id=opts.get("--run-id"), visual=opts.get("--visual", False))
     if len(argv) >= 2 and argv[0] == "retry":
         opts, rest = {}, argv[2:]
         while rest:
